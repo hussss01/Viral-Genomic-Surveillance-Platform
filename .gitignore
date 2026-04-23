@@ -1,0 +1,54 @@
+# R / RStudio 
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+!.Rproj.user/            
+.Rprofile                 
+
+# renv
+renv/library/
+renv/staging/
+!renv.lock
+!renv/activate.R
+
+# Outputs 
+logs/
+temp/
+exports/
+
+# Auspice / Augur
+augur_analysis/results/
+augur_analysis/temp/
+temp/auspice/
+workflow/
+
+# Data
+data_in/
+!data_in/README.md
+# keep sample files
+!data_in/sample-*.csv
+!data_in/sample-*.fasta
+
+# Node / JS
+node_modules/
+# Keep lockfiles
+!package-lock.json
+!package.json
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Docker / Devcontainer
+# .devcontainer/         
+
+# Logs & misc
+*.log
+CLAUDE.md

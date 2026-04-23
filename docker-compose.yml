@@ -1,0 +1,36 @@
+# ==============================================================================
+# DOCKER COMPOSE - OUTBREAK SEQUENCE DATABASE
+# ==============================================================================
+
+services:
+  outbreak-db:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    container_name: outbreak-db
+    
+    ports:
+      - "3838:3838"
+      - "4000:4000"
+    
+    volumes:
+      - ./data:/srv/shiny-server/outbreak-db/data
+      - workflow-data:/srv/shiny-server/outbreak-db/workflow
+      - logs-data:/srv/shiny-server/outbreak-db/logs
+    
+    environment:
+      - SHINY_LOG_LEVEL=INFO
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3838/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  workflow-data:
+  logs-data:

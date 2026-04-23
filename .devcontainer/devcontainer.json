@@ -1,0 +1,16 @@
+{
+  "name": "FMD Shiny Dev",
+  "build": {
+    "dockerfile": "Dockerfile.dev"
+    // No context needed - defaults to .devcontainer folder
+  },
+  "workspaceFolder": "/workspaces/FMD_Shiny_App",
+  "remoteUser": "vscode",
+  "postCreateCommand": "bash .devcontainer/postCreate.sh",
+  "forwardPorts": [3838, 4000],
+  "customizations": {
+    "vscode": {
+      "extensions": ["REditorSupport.r", "RDebugger.r-debugger"]
+    }
+  }
+}
